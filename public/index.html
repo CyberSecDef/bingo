@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>WebSocket Bingo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <h1>Bingo Trackr....Live!</h1>
+      <div class="name-entry">
+        <input id="nameInput" maxlength="32" placeholder="Enter display name (max 32 chars)" />
+        <button id="setNameBtn">Set Name</button>
+        <span id="nameStatus"></span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board-section">
+        <div class="latest-wrap">
+          <div class="latest-label">Latest Number</div>
+          <div id="latestNumber" class="latest-number">—</div>
+        </div>
+
+        <div class="labels">
+          <span>B</span><span>I</span><span>N</span><span>G</span><span>O</span>
+        </div>
+
+        <div id="board" class="board"></div>
+
+        <div class="controls">
+          <button id="newCardBtn" title="Get a new random card (best between rounds)">New Card</button>
+        </div>
+      </section>
+
+      <section class="side-column">
+        <section class="feed-section">
+          <div class="feed-status">
+            <div>Round: <span id="feedRoundId">-</span></div>
+            <div id="feedRoundStatus">Preparing…</div>
+          </div>
+          <h2>Live Game Feed</h2>
+          <div id="feed" class="feed"></div>
+        </section>
+
+        <section class="called-section">
+          <h2>Called Numbers</h2>
+          <div id="calledNumbers" class="called-numbers"></div>
+        </section>
+
+        <section class="leaderboard-section">
+          <h2>Leaderboard</h2>
+          <ol id="leaderboard" class="leaderboard"></ol>
+        </section>
+
+      </section>
+            <!-- Winner Modal -->
+      <div id="winnerModal" class="modal hidden" aria-hidden="true" role="dialog" aria-live="assertive">
+        <div class="modal-backdrop"></div>
+        <div class="modal-card" role="document">
+          <h3 class="modal-title">Round Winners</h3>
+          <div id="winnerList" class="modal-body"></div>
+          <button id="closeModalBtn" class="modal-close" title="Close">OK</button>
+        </div>
+      </div>
+
+    </main>
+    <!-- Fireworks overlay -->
+    <canvas id="fxCanvas" class="fx-canvas hidden" aria-hidden="true"></canvas>
+
+  </div>
+
+  <script src="client.js"></script>
+</body>
+</html>
